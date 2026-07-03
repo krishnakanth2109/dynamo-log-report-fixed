@@ -1,0 +1,24 @@
+artifacts = ["/app/log_report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Generate a deterministic JSON summary report from an Apache-style access log."
+
+[verifier]
+timeout_sec = 60
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = "text_processing"
+task_objective = "log_analysis"
+artifact_type = "json_report"
+expert_time_estimate_hours = 0.5
+model_tested = "gpt_5_5_thinking"
+agent_tested = "oracle_and_nop"
+difficulty_explanation = "The task requires parsing a structured access log, aggregating multiple fields, producing a strict JSON schema, and applying deterministic sorting rules."
+solution_explanation = "The solution parses /app/access.log, counts requests by status, method, client IP, path, and UTC hour, then writes the required /app/log_report.json file."
+verification_explanation = "The verifier independently parses /app/access.log and compares /app/log_report.json against the exact expected schema and aggregate values."
+
+[environment]
+allow_internet = false
+mcp_servers = []
